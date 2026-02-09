@@ -1,0 +1,19 @@
+<h3>Sections</h3>
+
+@for (section of data(); track $index) {
+  <div class="_section">
+    <div class="_header">Section {{ $index + 1 }}</div>
+
+    <dl class="_data-list">
+      @for (num of section; track $index) {
+        <dt>Number {{ $index + 1 }}</dt>
+        <dd class="app-cl-number">{{ num | number }}</dd>
+      }
+
+      <dt class="_result">Result</dt>
+      <dd class="app-cl-number _result">
+        <u>{{ getSum(section) | number }}</u>
+      </dd>
+    </dl>
+  </div>
+}

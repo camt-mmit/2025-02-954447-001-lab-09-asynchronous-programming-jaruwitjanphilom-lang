@@ -1,0 +1,36 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  linkedSignal,
+  resource,
+} from '@angular/core';
+import { DynamicSectionForm } from '../../components/dynamic-section-form/dynamic-section-form';
+import { createData } from '../../helpers';
+import { DynamicSectionDataStorage } from '../../services/dynamic-section-data.storage';
+
+@Component({
+  selector: 'app-dynamic-section-form-page',
+  imports: [DynamicSectionForm],
+  templateUrl: './dynamic-section-form-page.html',
+  styleUrl: './dynamic-section-form-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DynamicSectionFormPage {
+  private readonly dataStorage = inject(DynamicSectionDataStorage);
+
+  protected readonly dataResource = resource({
+    loader: async () => (await this.dataStorage.get()) ?? createData(),
+  });
+
+  // แก้ไข: สร้าง linkedSignal เพื่อรับค่าจาก Resource แต่ยอมให้แก้ไขได้
+  protected readonly data = linkedSignal(() => this.dataResource.value() ?? createData());
+
+  constructor() {
+    // แก้ไข: บันทึกค่าจาก data() (ตัวที่แก้ไขแล้ว) ลง Storage
+    effect(() => {
+      this.dataStorage.set(this.data());
+    });
+  }
+}

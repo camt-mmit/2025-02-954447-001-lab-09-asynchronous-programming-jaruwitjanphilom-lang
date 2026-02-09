@@ -1,0 +1,57 @@
+<fieldset class="_main-fieldset">
+  <legend>
+    <button type="button" (click)="addSection()" class="app-cmp-button">
+      <i class="material-symbols-outlined">add</i> Section
+    </button>
+  </legend>
+
+  @for (section of form; track section; let sectionIndex = $index) {
+    <fieldset class="_section-fieldset">
+      <legend>
+        <div class="_legend-content">
+          <button type="button" (click)="addNumber(sectionIndex)" class="app-cmp-button">
+            <i class="material-symbols-outlined">add</i> Number
+          </button>
+
+          <span>Section {{ sectionIndex + 1 }}</span>
+
+          <button
+            type="button"
+            (click)="removeSection(sectionIndex)"
+            [disabled]="$count === 1"
+            class="app-cmp-button app-cl-warn"
+          >
+            <i class="material-symbols-outlined">delete_forever</i>
+          </button>
+        </div>
+      </legend>
+
+      <div class="_info-form">
+        @for (num of section; track num; let numberIndex = $index) {
+          <div class="_number-row">
+            <label>
+              <b>Number {{ numberIndex + 1 }}</b>
+              <input type="number" [formField]="num" />
+            </label>
+
+            <button
+              type="button"
+              (click)="removeNumber(sectionIndex, numberIndex)"
+              [disabled]="$count === 1"
+              class="app-cmp-button app-cl-warn"
+            >
+              <i class="material-symbols-outlined">delete_forever</i>
+            </button>
+          </div>
+        }
+
+        <div class="_result-row">
+          <b>Result</b>
+          <span class="app-cl-number">
+            <u>{{ sums()[sectionIndex] | number }}</u>
+          </span>
+        </div>
+      </div>
+    </fieldset>
+  }
+</fieldset>

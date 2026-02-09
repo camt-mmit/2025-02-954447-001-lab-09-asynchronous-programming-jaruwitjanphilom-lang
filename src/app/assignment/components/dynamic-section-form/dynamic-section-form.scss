@@ -1,0 +1,103 @@
+@use '../../scss/common';
+@use '../../scss/data';
+
+:host {
+  @include common.layout-block();
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-column-gap);
+}
+
+._main-fieldset {
+  @include common.layout-block();
+  border: 1px solid var(--app-on-surface-color);
+  padding: 24px;
+  border-radius: 1px;
+
+  display: flex;
+  flex-direction: column;
+
+  // แก้ไขตรงนี้: เพิ่มระยะห่างระหว่าง Section ให้มากขึ้น
+  gap: 25px; // หรือ 48px ถ้าอยากให้ห่างกว่านี้
+
+  legend {
+    padding: 0 4px;
+    margin-bottom: 8px;
+  }
+}
+
+// ... ส่วนอื่นๆ เหมือนเดิม ...
+._section-fieldset {
+  @include common.layout-block();
+  border: 1px solid var(--app-on-surface-color);
+  padding: var(--app-gap);
+  border-radius: 1px;
+
+  legend {
+    padding: 0 4px;
+  }
+}
+
+._legend-content {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--app-gap);
+  font-weight: bold;
+  gap: 16px;
+
+  .app-cmp-button {
+    font-size: 0.9em;
+  }
+}
+
+._info-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-row-gap);
+  padding: var(--app-gap);
+}
+
+._number-row {
+  display: flex;
+  align-items: center;
+  gap: var(--app-column-gap);
+
+  label {
+    display: flex;
+    align-items: baseline;
+    flex: 1;
+
+    b {
+      width: 10ch;
+      margin-right: 1ch;
+    }
+
+    input {
+      flex: 1;
+      padding: 4px;
+    }
+  }
+}
+
+._result-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: var(--app-row-gap);
+  padding-right: 48px;
+
+  b {
+    width: 10ch;
+    margin-right: 1ch;
+  }
+
+  span {
+    flex: 1;
+    text-align: right;
+    font-weight: bold;
+    u {
+      text-decoration: underline double;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+  }
+}
